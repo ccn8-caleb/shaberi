@@ -5,7 +5,7 @@ import { t, getLang, setLang, toggleTheme, getTheme, onPrefsChange } from '../co
 import { registerServiceWorker } from '../core/pwa.js';
 import { escapeHtml } from '../core/util.js';
 import { versionLabel } from '../core/version.js';
-import { FAMILY } from '../core/constants.js';
+import { C8_APPS, mountSharedAppPicker } from '../core/concatn8-apps.js';
 import { load, currentStreak } from '../game/store.js';
 import { VOICES } from '../data/audio.js';
 import { bump } from './fx.js';
@@ -27,16 +27,24 @@ function renderTopButtons() {
 }
 
 function renderFooter() {
-  const family = FAMILY.map((f) => `<a href="${f.url}">${escapeHtml(t(f.ja, f.en))}</a>`).join(' · ');
+  const family = C8_APPS.filter((a) => a.id !== 'shaberi')
+    .map((a) => `<a href="${a.url}">${escapeHtml(t(a.ja, a.en))}</a>`)
+    .join(' · ');
   const credits = Object.values(VOICES).map((v) => escapeHtml(v.credit)).join(' · ');
   $('foot').innerHTML = `${escapeHtml(versionLabel())} · ${family}<br>${escapeHtml(t('お手本の声', 'Voices'))}: ${credits}`;
 }
 
 // onPrefs: called after language/theme changes, to re-render dynamic text.
 export function initShell({ onPrefs } = {}) {
+  // The concatn8 app picker, in front of the language button.
+  const appsSlot = document.createElement('span');
+  appsSlot.className = 'hub-apps';
+  $('btn-lang').before(appsSlot);
+  const appPicker = mountSharedAppPicker(appsSlot, { current: 'shaberi', lang: getLang });
   $('btn-lang').addEventListener('click', () => setLang(getLang() === 'ja' ? 'en' : 'ja'));
   $('btn-theme').addEventListener('click', toggleTheme);
   onPrefsChange(() => {
+    appPicker.update();
     renderTopButtons();
     renderFooter();
     onPrefs?.();
