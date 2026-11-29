@@ -14,8 +14,3 @@ export const STORAGE_KEYS = {
 
 export const SCHEMA_VERSION = 2;
 
-// Sister apps.
-export const FAMILY = [
-  { id: 'kanji-nexus', ja: '漢字ネクサス', en: 'Kanji Nexus', url: 'https://kanjinexus.concatn8.com/' },
-  { id: 'reibun', ja: '例文', en: 'Reibun', url: 'https://reibun.concatn8.com/' },
-];

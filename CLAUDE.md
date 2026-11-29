@@ -78,3 +78,8 @@ shared pieces, check whether the same change belongs there too. Shaberi is the
 - Versioning: patch bump per release in `site/js/core/version.js` plus a `## [x.y.z]`
   entry in CHANGELOG.md (CI enforces). Minor bumps only when the user calls a milestone.
 - Branches: feature → `development` (checks only) → `master` (deploys).
+- `site/js/core/concatn8-apps.js` (the concatn8 app picker: app list, emblems, badge,
+  menu and its styles) is a bundled fallback. The copy that counts is hosted on
+  concatn8.com (portfolio repo, `static/shared/concatn8-apps.js`) and loaded at runtime,
+  so picker changes go there (bump `C8_REVISION`), not here. Refresh this copy from it
+  at releases. Bump `C8_PICKER_API` only for changes to how apps call it.
