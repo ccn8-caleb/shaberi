@@ -4,6 +4,10 @@ Versions follow [semver](https://semver.org/). The version lives in
 `site/js/core/version.js`; every release needs an entry here (CI checks it). Each
 deploy also carries a build id (commit hash), shown next to the version in the app.
 
+## [0.1.21] — 2026-12-01 — Main features tested offline
+
+Nothing changes on screen. The browser tests' offline check now uses the language switch and the Arcade and sound check pages once online, then again with the network off, so it checks that the main features work offline and not only that the pages open. Takes concatn8-modules 0.1.9's copy of the tests.
+
 ## [0.1.20] — 2026-12-01 — Deploy after a tested release
 
 Nothing changes on screen. 0.1.19 reached master but didn't deploy: when the browser tests were skipped because development had already passed the same code, GitHub skipped the deploy job too. The deploy job now runs whenever the build succeeds. This release deploys 0.1.19's changes.
