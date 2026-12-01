@@ -13,6 +13,10 @@ on:
 permissions:
   contents: read
 
+# Version of bh (build-helpers) the jobs install.
+env:
+  BH_VERSION: v0.1.2
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -27,11 +31,16 @@ jobs:
         run: tools/check-copy.sh site/js/c8
       - name: Engine tests
         run: node --test tests/*.test.mjs
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      # bh: the shared deploy helpers (github.com/ccn8-caleb/build-helpers).
+      - name: Install bh
+        run: go install github.com/ccn8-caleb/build-helpers/cmd/bh@${{ env.BH_VERSION }}
       - name: Check changelog has the app version
-        run: |
-          ver=$(sed -nE "s/^export const APP_VERSION = '([^']+)';/\1/p" site/js/core/version.js)
-          echo "APP_VERSION=$ver"
-          grep -q "^## \[$ver\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no '## [$ver]' entry"; exit 1; }
+        run: bh static version-check
 
   build:
     needs: lint
@@ -42,9 +51,18 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Pages
         uses: actions/configure-pages@v6
-      # Versioned asset URLs and the service worker's version + offline precache list.
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      # bh: the shared deploy helpers (github.com/ccn8-caleb/build-helpers).
+      - name: Install bh
+        run: go install github.com/ccn8-caleb/build-helpers/cmd/bh@${{ env.BH_VERSION }}
+      # Versioned asset URLs (so Cloudflare/browsers never mix two deploys) and the
+      # service worker's version + offline precache list. See `bh static stamp --help`.
       - name: Stamp deploy
-        run: tools/stamp-deploy.sh site "${GITHUB_SHA::12}"
+        run: bh static stamp site "${GITHUB_SHA::12}" --version-ext js,css,webmanifest,json
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
