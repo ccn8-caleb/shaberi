@@ -6,6 +6,11 @@ version), `site/sw.js` and `tools/stamp-deploy.sh` come from those apps: when ch
 shared pieces, check whether the same change belongs there too. Shaberi is the
 *colourful* one: its theme (`site/css/base.css`) is its own and intentionally louder.
 
+Also follow the AI build rules in the private repository `ccn8-caleb/org-philosophy`
+(`ai-build-rules.md`); its `docs/project-conventions.md` holds the branch, version and
+changelog conventions this repository shares with the other concatn8 projects. If this
+session can't read that repository, say so before starting.
+
 - Engine (`site/js/engine/`) and game rules (`site/js/game/run.js`) are pure and tested
   under Node: `node --test tests/*.test.mjs`. Audio tests use synthetic voices
   (`tests/synth.mjs`), so new scoring rules can be checked without a microphone.

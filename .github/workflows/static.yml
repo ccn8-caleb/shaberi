@@ -9,10 +9,9 @@ on:
     branches: ["master", "development"]
   workflow_dispatch:
 
+# Read-only by default. Only the deploy job can write to Pages (see below).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   lint:
@@ -53,6 +52,9 @@ jobs:
   # same job (actions/deploy-pages#451).
   deploy:
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     concurrency:
       group: pages
       cancel-in-progress: false
