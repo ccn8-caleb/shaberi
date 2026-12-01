@@ -5,7 +5,7 @@
 // * Offline / network failing: the cached copy is served.
 // * Install: the whole app is precached so it works offline after one visit.
 //
-// CI replaces VERSION and PRECACHE at deploy time (see tools/stamp-deploy.sh).
+// CI replaces VERSION and PRECACHE at deploy time (see `bh static stamp`).
 // Locally they stay as below and pages are cached as they are visited.
 // Cross-origin requests are never touched.
 
