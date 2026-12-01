@@ -2,13 +2,13 @@
 
 Static, no-build PWA (vanilla ES modules in `site/`), sister to
 `~/projects/japanese-tools/reibun` and `kanji-nexus`. `site/js/c8/` is a copy of a
-ccn8-caleb/concatn8-modules release (web-core; Shaberi uses its prefs, pwa and util).
+ccn8-caleb/concatn8-modules release (web-core, of which Shaberi uses prefs, pwa and util;
+sw, the service worker core that `site/sw.js` loads).
 **Never edit it here**: change the module there, release it, and copy it in with that
 repository's `tools/vendor.sh site/js/c8`; CI fails on an edited copy
 (`tools/check-copy.sh`). `site/js/c8/config.js` is Shaberi's own settings for them,
 including its theme colours, and `site/js/core/icons.js` stays Shaberi's own.
-`site/sw.js` come from those apps: when changing shared
-pieces, check whether the same change belongs there too. Shaberi is the
+`site/sw.js` only names Shaberi's cache. Shaberi is the
 *colourful* one: its theme (`site/css/base.css`) is its own and intentionally louder.
 
 Also follow the AI build rules in the private repository `ccn8-caleb/org-philosophy`
