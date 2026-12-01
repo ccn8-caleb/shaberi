@@ -23,6 +23,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: Shared modules are unedited
+        run: tools/check-copy.sh site/js/c8
       - name: Engine tests
         run: node --test tests/*.test.mjs
       - name: Check changelog has the app version

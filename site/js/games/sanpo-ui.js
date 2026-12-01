@@ -5,7 +5,7 @@
 // faster; slip up and it's the desk: your hand reaches for the pencil, 「ダメです！」,
 // and the proctor's hand knocks it away. Three pencils.
 
-import { t } from '../core/prefs.js';
+import { t } from '../c8/web-core/prefs.js';
 import { analyze } from '../engine/pitch.js';
 import { PHRASE, LIVES, speedAt, estimateDuration, timeLimit, judgeTake, payout } from '../game/sanpo.js';
 import { record } from '../audio/take.js';

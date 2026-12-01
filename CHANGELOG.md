@@ -4,6 +4,15 @@ Versions follow [semver](https://semver.org/). The version lives in
 `site/js/core/version.js`; every release needs an entry here (CI checks it). Each
 deploy also carries a build id (commit hash), shown next to the version in the app.
 
+## [0.1.16] — 2026-12-01 — Shared web core
+
+### Changed
+
+- **Shared code:** language and theme preferences, the install prompt and service worker,
+  and small helpers now come from concatn8-modules (web-core 0.1.0, copied into
+  `site/js/c8/`), the same code Reibun and Avalon use. Shaberi's colours and icons stay its
+  own. Nothing changes on screen, and your language and theme choices carry over.
+
 ## [0.1.15] — 2026-11-29 — concatn8 app picker
 
 ### Added

@@ -5,7 +5,7 @@
 // BUILD / BUILD_DATE: stamped by tools/stamp-deploy.sh at deploy time
 //   (commit hash and UTC date). They stay 'dev' / '' when running locally.
 
-export const APP_VERSION = '0.1.15';
+export const APP_VERSION = '0.1.16';
 export const BUILD = 'dev';
 export const BUILD_DATE = '';
 

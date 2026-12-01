@@ -3,7 +3,7 @@
 // blocks carry times on the same clock, so each voice onset is compared with its beat
 // exactly. Visuals follow what the player hears (the clock minus the output latency).
 
-import { t } from '../core/prefs.js';
+import { t } from '../c8/web-core/prefs.js';
 import { OnsetDetector } from '../engine/onset.js';
 import { grade as letterGrade } from '../engine/score.js';
 import { timeline, Judge, isEcho, judgeWindows, spb, tempoOf, songOf, BAR } from '../game/groove.js';
