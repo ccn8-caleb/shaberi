@@ -148,6 +148,10 @@ jobs:
   # same job (actions/deploy-pages#451).
   deploy:
     needs: build
+    # A skipped browsers job further up (already tested on development) would
+    # otherwise skip this job too: GitHub skips a job when any job it depends on,
+    # directly or not, was skipped, unless its if: says otherwise.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     permissions:
       pages: write
       id-token: write
