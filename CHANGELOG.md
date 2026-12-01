@@ -4,6 +4,23 @@ Versions follow [semver](https://semver.org/). The version lives in
 `site/js/core/version.js`; every release needs an entry here (CI checks it). Each
 deploy also carries a build id (commit hash), shown next to the version in the app.
 
+## [0.1.18] — 2026-12-01 — Browser tests
+
+Nothing changes on screen. Every push and pull request now checks Shaberi in Chromium, Chrome, Edge, Firefox and WebKit (the engine in Safari), at desktop size and as an Android phone and an iPhone, and a deploy only goes out when they pass. Real Safari runs once a week on macOS.
+
+### Added
+
+- The concatn8 browser tests (concatn8-modules 0.1.6's `browsers` module), copied into
+  `tests/c8/browsers/`, with Shaberi's pages and steps in `tests/browsers.json`. They
+  cover all three pages: the home screen, the arcade cabinets and the sound check, and the language switch. The microphone itself stays on the by-hand checklist. Every page must also open offline after one visit, and the manifest must meet the install rules.
+- A `browsers` job in the deploy workflow, which the build needs, and a weekly
+  `safari.yml` for real Safari.
+
+### Changed
+
+- `tools/check-copy.sh` refreshed from concatn8-modules 0.1.6: it ignores the browser
+  tests' installed `node_modules`. CI checks `tests/c8` too.
+
 ## [0.1.17] — 2026-12-01 — Shared service worker
 
 ### Changed
