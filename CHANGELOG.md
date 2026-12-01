@@ -4,6 +4,15 @@ Versions follow [semver](https://semver.org/). The version lives in
 `site/js/core/version.js`; every release needs an entry here (CI checks it). Each
 deploy also carries a build id (commit hash), shown next to the version in the app.
 
+## [0.1.17] — 2026-12-01 — Shared service worker
+
+### Changed
+
+- `site/sw.js` now loads the service worker the other concatn8 apps share
+  (concatn8-modules 0.1.4's `sw` module, `js/c8/sw/core.js`) and only names Shaberi's
+  cache. It works the same: network first, offline from the cache. Nothing changes on
+  screen.
+
 ## [0.1.16] — 2026-12-01 — Shared web core
 
 ### Changed
