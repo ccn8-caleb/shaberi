@@ -1,7 +1,7 @@
 // The play page: home → a run of phrases (listen, speak, score) → summary.
 
-import { t } from '../core/prefs.js';
-import { escapeHtml } from '../core/util.js';
+import { t } from '../c8/web-core/prefs.js';
+import { escapeHtml } from '../c8/web-core/util.js';
 import { PHRASES } from '../data/phrases.js';
 import { phraseMora } from '../engine/mora.js';
 import { analyze, semitones } from '../engine/pitch.js';

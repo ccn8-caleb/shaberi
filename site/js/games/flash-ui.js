@@ -5,8 +5,8 @@
 // take and the on-device word check (asr/words.js) picks which answer it was.
 // Accent Snap records a take and checks its pitch.
 
-import { t } from '../core/prefs.js';
-import { escapeHtml } from '../core/util.js';
+import { t } from '../c8/web-core/prefs.js';
+import { escapeHtml } from '../c8/web-core/util.js';
 import { icon } from '../core/icons.js';
 import { phraseMora } from '../engine/mora.js';
 import { analyze } from '../engine/pitch.js';

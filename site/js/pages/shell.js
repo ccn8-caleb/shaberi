@@ -1,9 +1,9 @@
 // What every page shares: the header (points, streak, language, theme), the footer,
 // and the service worker.
 
-import { t, getLang, setLang, toggleTheme, getTheme, onPrefsChange } from '../core/prefs.js';
-import { registerServiceWorker } from '../core/pwa.js';
-import { escapeHtml } from '../core/util.js';
+import { t, getLang, setLang, toggleTheme, getTheme, onPrefsChange } from '../c8/web-core/prefs.js';
+import { registerServiceWorker } from '../c8/web-core/pwa.js';
+import { escapeHtml } from '../c8/web-core/util.js';
 import { versionLabel } from '../core/version.js';
 import { C8_APPS, mountSharedAppPicker } from '../core/concatn8-apps.js';
 import { load, currentStreak } from '../game/store.js';

@@ -1,7 +1,7 @@
 // The arcade page: a lobby of cabinets bought with points, and the games themselves.
 
-import { t, tr } from '../core/prefs.js';
-import { escapeHtml } from '../core/util.js';
+import { t, tr } from '../c8/web-core/prefs.js';
+import { escapeHtml } from '../c8/web-core/util.js';
 import { icon } from '../core/icons.js';
 import { visibleCabinets, cabinet } from '../game/arcade.js';
 import { load, unlock, recordGame, recordGrooveTempo } from '../game/store.js';
