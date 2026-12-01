@@ -1,0 +1,23 @@
+{
+  "site": "site",
+  "pages": [
+    {
+      "path": "index.html",
+      "ready": "#btn-start",
+      "steps": [
+        { "click": "#btn-lang" },
+        { "see": "html[lang='en']" }
+      ]
+    },
+    {
+      "path": "arcade.html",
+      "ready": "#cabinets .cabinet",
+      "steps": [{ "see": "#cabinets .cabinet", "min": 3 }]
+    },
+    {
+      "path": "soundcheck.html",
+      "ready": "#tests li.test",
+      "steps": [{ "see": "#tests li.test", "min": 6 }]
+    }
+  ]
+}
