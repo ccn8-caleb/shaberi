@@ -2,8 +2,8 @@
 // without the microphone open, so a "can't hear anything" report says which route
 // fails on that device.
 
-import { t } from '../core/prefs.js';
-import { escapeHtml } from '../core/util.js';
+import { t } from '../c8/web-core/prefs.js';
+import { escapeHtml } from '../c8/web-core/util.js';
 import { AUDIO } from '../data/audio.js';
 import { Mic } from '../audio/mic.js';
 import { initShell } from './shell.js';

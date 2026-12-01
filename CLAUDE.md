@@ -1,10 +1,20 @@
 # Shaberi — notes for agents
 
 Static, no-build PWA (vanilla ES modules in `site/`), sister to
-`~/projects/japanese-tools/reibun` and `kanji-nexus`. `site/js/core/` (prefs, pwa, util,
-version), `site/sw.js` and `tools/stamp-deploy.sh` come from those apps: when changing
-shared pieces, check whether the same change belongs there too. Shaberi is the
+`~/projects/japanese-tools/reibun` and `kanji-nexus`. `site/js/c8/` is a copy of a
+ccn8-caleb/concatn8-modules release (web-core; Shaberi uses its prefs, pwa and util).
+**Never edit it here**: change the module there, release it, and copy it in with that
+repository's `tools/vendor.sh site/js/c8`; CI fails on an edited copy
+(`tools/check-copy.sh`). `site/js/c8/config.js` is Shaberi's own settings for them,
+including its theme colours, and `site/js/core/icons.js` stays Shaberi's own.
+`site/sw.js` come from those apps: when changing shared
+pieces, check whether the same change belongs there too. Shaberi is the
 *colourful* one: its theme (`site/css/base.css`) is its own and intentionally louder.
+
+Also follow the AI build rules in the private repository `ccn8-caleb/org-philosophy`
+(`ai-build-rules.md`); its `docs/project-conventions.md` holds the branch, version and
+changelog conventions this repository shares with the other concatn8 projects. If this
+session can't read that repository, say so before starting.
 
 - Engine (`site/js/engine/`) and game rules (`site/js/game/run.js`) are pure and tested
   under Node: `node --test tests/*.test.mjs`. Audio tests use synthetic voices
@@ -75,6 +85,9 @@ shared pieces, check whether the same change belongs there too. Shaberi is the
   accent dictionary before adding many. Units carry their particles / です・ます.
 - Run locally: `docker compose up -d` → http://localhost:8890 (the mic needs
   localhost or HTTPS).
+- Deploy: CI stamps the site with `bh static stamp` and checks the changelog with
+  `bh static version-check` (ccn8-caleb/build-helpers; `BH_VERSION` in the workflow pins
+  the release). To try a stamp locally, run it on a copy of `site/`, never the working tree.
 - Versioning: patch bump per release in `site/js/core/version.js` plus a `## [x.y.z]`
   entry in CHANGELOG.md (CI enforces). Minor bumps only when the user calls a milestone.
 - Branches: feature → `development` (checks only) → `master` (deploys).
